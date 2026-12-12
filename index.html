@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tensor Capital Partners, Durham, North Carolina</title>
 <meta name="description" content="Tensor Capital Partners, Durham, North Carolina">
 <meta name="theme-color" content="#f2eada">
@@ -16,26 +16,40 @@
     background:var(--bg); color:var(--ink);
     font-family:"Gelasio",Georgia,"Times New Roman",serif;
     -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-    display:flex; flex-direction:column; min-height:100vh;
+    display:flex; flex-direction:column;
+    /* Fit the visible screen (incl. phone browser bars): svh = smallest visible height */
+    min-height:100vh; min-height:100svh;
   }
-  main { flex:1; display:flex; align-items:center; justify-content:center; padding:3rem 1.5rem; }
+  @supports (height: 100dvh) {
+    /* dvh follows the browser bars as they show/hide, so the footer stays at the bottom */
+    body { min-height:100dvh; }
+  }
+  main {
+    flex:1; display:flex; align-items:center; justify-content:center;
+    padding:clamp(1rem, 8.5svh, 3rem) 1.5rem;
+  }
   .plate { text-align:center; max-width:36rem; }
   h1 {
     font-weight:400; font-size:clamp(2.6rem, 8vw, 4.4rem);
     letter-spacing:0.01em; line-height:1.08;
   }
-  .rule { width:3rem; height:1px; background:var(--rule); margin:1.75rem auto; }
+  .rule { width:3rem; height:1px; background:var(--rule); margin:clamp(0.6rem, 5svh, 1.75rem) auto; }
   .loc {
     font-size:clamp(0.95rem, 2.2vw, 1.1rem); color:var(--muted);
     letter-spacing:0.03em;
   }
-  .contact { margin-top:1.5rem; font-size:clamp(0.95rem, 2.2vw, 1.05rem); }
+  .contact { margin-top:clamp(0.5rem, 4.3svh, 1.5rem); font-size:clamp(0.95rem, 2.2vw, 1.05rem); }
   a { color:var(--ink); text-decoration:none; }
   a:hover, a:focus { opacity:.7; }
   a:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
   footer {
-    text-align:center; padding:1.75rem 1.5rem 2rem;
+    text-align:center;
+    padding:clamp(0.6rem, 5svh, 1.75rem) 1.5rem calc(clamp(0.6rem, 5.7svh, 2rem) + env(safe-area-inset-bottom, 0px));
     font-size:0.8rem; color:var(--muted); letter-spacing:0.04em;
+  }
+  /* Very short screens (e.g. phones held sideways): shrink the title so nothing is cut off */
+  @media (max-height: 480px) {
+    h1 { font-size:clamp(1.8rem, 11svh, 2.6rem); }
   }
   .code { font-size:0.95rem; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase; }
 </style>
